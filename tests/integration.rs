@@ -18,7 +18,7 @@ struct Iris {
 
 #[test]
 fn iris() -> Result<(), Box<dyn Error>> {
-    let mut csv = csv::Reader::from_path("iris.csv")?;
+    let mut csv = csv::Reader::from_path("./data/iris.csv")?;
 
     let features: Vec<Iris> = csv.deserialize::<Iris>().filter_map(|r| r.ok()).collect();
 

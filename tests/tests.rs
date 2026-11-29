@@ -1,4 +1,3 @@
-use core::f64;
 use std::hint::black_box;
 use std::num::NonZero;
 

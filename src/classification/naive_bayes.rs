@@ -1,7 +1,6 @@
 //! Naive Bayes classifiers
 
 use crate::{Axis, Estimatable, Estimator};
-use core::f64;
 use ndarray::{Array1, Array2};
 use std::{f64::consts::PI, marker::PhantomData};
 

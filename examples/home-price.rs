@@ -73,7 +73,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             if let Err(e) = &r {
                 println!("{e}")
             }
-            return r.ok();
+            r.ok()
         })
         .collect();
 
@@ -88,7 +88,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let train_features_array: Vec<f64> = train
         .get_features()
         .into_iter()
-        .flat_map(|record| transform_to_array(record))
+        .flat_map(transform_to_array)
         .collect();
 
     let prices: Array1<f64> = train
@@ -110,7 +110,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let test_features_array: Vec<f64> = test
         .get_features()
         .into_iter()
-        .flat_map(|record| transform_to_array(record))
+        .flat_map(transform_to_array)
         .collect();
 
     let test_prices: Array1<f64> = test
